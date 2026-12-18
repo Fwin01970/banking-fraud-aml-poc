@@ -1,0 +1,114 @@
+{
+    "dataset_name": "Banking Fraud and AML Synthetic Dataset",
+    "dataset_version": "1.0.0",
+    "generator_version": "1.0.0",
+    "generation_seed": 20261217,
+    "generated_at_utc": "2026-12-18T15:55:41.599333+00:00",
+    "transaction_event_schema_version": "transaction-event.v1",
+    "currency": "INR",
+    "transaction_date_range": {
+        "start": "2026-01-01",
+        "end": "2026-12-17"
+    },
+    "row_counts": {
+        "customers.csv": 100,
+        "accounts.csv": 130,
+        "transactions.csv": 5009,
+        "labels.csv": 5009,
+        "scenario_fixtures.jsonl": 4,
+        "transfer_details.csv": 508
+    },
+    "fraud_label_distribution": {
+        "fraud": 100,
+        "non_fraud": 4909
+    },
+    "aml_scenario_distribution": {
+        "positive": 2,
+        "negative": 2
+    },
+    "files": {
+        "customers.csv": {
+            "record_count": 100,
+            "columns": [
+                "customer_id",
+                "customer_segment",
+                "age_band",
+                "region",
+                "risk_profile",
+                "expected_account_count",
+                "customer_start_date"
+            ],
+            "sha256": "e045bce875082b06ee92fefbb435e925d9dafbb91e68d1c121cbeb660cb8514f"
+        },
+        "accounts.csv": {
+            "record_count": 130,
+            "columns": [
+                "account_id",
+                "customer_id",
+                "account_type",
+                "account_opening_date",
+                "account_status",
+                "expected_transaction_profile",
+                "normal_spending_min",
+                "normal_spending_max",
+                "normal_transaction_frequency",
+                "primary_location",
+                "primary_device_id"
+            ],
+            "sha256": "39495d287945cc8e682f0d396de6b1e8eb37379b3ee9415575d72d00fd8850dc"
+        },
+        "transactions.csv": {
+            "record_count": 5009,
+            "columns": [
+                "schema_version",
+                "transaction_id",
+                "customer_id",
+                "account_id",
+                "occurred_at",
+                "amount",
+                "currency",
+                "channel",
+                "merchant_category",
+                "country_code",
+                "device_id",
+                "transaction_status",
+                "source_scenario_id"
+            ],
+            "sha256": "4516f3d1e669176a839d048fb8d6dbd41283c340069440043b74ab89df537b8c"
+        },
+        "labels.csv": {
+            "record_count": 5009,
+            "columns": [
+                "transaction_id",
+                "fraud_label",
+                "fraud_type",
+                "scenario_id",
+                "label_reason"
+            ],
+            "sha256": "94fc006ba2306b2974346386c77203536f29f8bbb40290815e62b2589eb5b0cf"
+        },
+        "scenario_fixtures.jsonl": {
+            "record_count": 4,
+            "sha256": "376ac9cd8ed08e3fea5b71c635f175294cb4a488f986bb0d412db91f43dacdde"
+        },
+        "transfer_details.csv": {
+            "record_count": 508,
+            "columns": [
+                "transaction_id",
+                "sender_account_id",
+                "receiver_account_id",
+                "occurred_at"
+            ],
+            "sha256": "c0b5386aaea5c10da9a91d028157c5cdce24a5313750ba8ca347f86ace1133bd"
+        }
+    },
+    "limitations": [
+        "All records are synthetic demonstration data.",
+        "Fraud labels are provisional and pending Monesh's review.",
+        "AML scenarios are provisional and pending Monika's review.",
+        "AML A01 scenario fixtures are populated with synthetic transaction IDs; detection thresholds remain provisional and pending Monika's review.",
+        "The initial dataset volume and fraud rate are development assumptions.",
+        "This dataset is not representative of real banking activity.",
+        "No regulatory thresholds or production detection claims are implied."
+    ]
+}
