@@ -1,0 +1,58 @@
+Hello Shrinath and Monika,
+
+The GitHub repository for our Banking Fraud & AML PoC has been created:
+https://github.com/Fwin01970/banking-fraud-aml-poc
+
+Feature branches:
+- Shrinath: feature/shrinath-ingestion
+- Monika: feature/monika-aml-investigation
+
+Please confirm that you have Collaborator access.
+
+Clone the repository:
+git clone https://github.com/Fwin01970/banking-fraud-aml-poc.git
+cd banking-fraud-aml-poc
+
+Checkout your branch:
+Shrinath: git checkout feature/shrinath-ingestion
+Monika: git checkout feature/monika-aml-investigation
+
+Work only on your assigned feature branch. Do not make direct changes on main.
+
+Check and commit changes:
+git status
+git diff
+git add .
+git commit -m "Describe your change clearly"
+
+Push your branch:
+Shrinath: git push origin feature/shrinath-ingestion
+Monika: git push origin feature/monika-aml-investigation
+
+Then create a Pull Request on GitHub from your feature branch to main.
+
+Each Pull Request should include:
+- What was changed.
+- Which task or requirement it addresses.
+- Which tests were executed.
+- Any blocker or dependency.
+
+Review rotation:
+- Shrinath reviews Monesh's changes.
+- Monesh reviews Monika's changes.
+- Monika reviews Shrinath's changes.
+
+Shared contract or schema changes must be reviewed by all three members. Merge into main only after tests pass and required approvals are received.
+
+Important:
+- Do not commit passwords, secrets, access keys or .env files.
+- Keep each feature in its own branch.
+- Use clear commit messages.
+- Share any error message and git status output in the group.
+
+Initial ownership:
+- Shrinath: transaction ingestion, validation and duplicate detection.
+- Monika: AML pattern detection, alerts and investigation workflow.
+- Monesh: fraud ML pipeline, scoring and model evaluation.
+
+We will work from one shared repository. There is no need to create separate repositories.
