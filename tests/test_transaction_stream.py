@@ -6,8 +6,11 @@ from datetime import datetime, timezone
 import pytest
 
 from ingestion.stream import LocalTransactionStream
-from shared.contracts import TransactionChannel, TransactionEvent
-
+from shared.contracts import (
+    TransactionChannel,
+    TransactionEvent,
+    TransactionStatus,
+)
 
 def create_test_event() -> TransactionEvent:
     return TransactionEvent(
@@ -17,10 +20,12 @@ def create_test_event() -> TransactionEvent:
         occurred_at=datetime(2026, 12, 17, 10, 0, tzinfo=timezone.utc),
         amount=Decimal("1500.00"),
         currency="INR",
+        transaction_status=TransactionStatus.SUCCESS,
         channel=TransactionChannel.MOBILE,
         merchant_category="GROCERY",
         country_code="IN",
         device_id="DEVICE-001",
+
     )
 
 

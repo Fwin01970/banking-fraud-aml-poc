@@ -1,3 +1,4 @@
+
 """Versioned runtime contracts for the fraud and AML PoC."""
 
 from datetime import datetime, timezone
@@ -17,6 +18,14 @@ class TransactionChannel(StrEnum):
     POS = "POS"
 
 
+class TransactionStatus(StrEnum):
+    """Supported transaction statuses."""
+
+    SUCCESS = "SUCCESS"
+    DECLINED = "DECLINED"
+    REVERSED = "REVERSED"
+
+
 class TransactionEvent(BaseModel):
     """Validated transaction event shared by fraud and AML engines."""
 
@@ -26,9 +35,16 @@ class TransactionEvent(BaseModel):
     transaction_id: str = Field(min_length=1)
     customer_id: str = Field(min_length=1)
     account_id: str = Field(min_length=1)
+
+    # Transfer relationship fields; optional for non-transfer transactions.
+    sender_account_id: str | None = Field(default=None, min_length=1)
+    receiver_account_id: str | None = Field(default=None, min_length=1)
+
     occurred_at: datetime
     amount: Decimal = Field(gt=Decimal("0"), max_digits=18, decimal_places=2)
     currency: str = Field(default="INR", min_length=3, max_length=3)
+    transaction_status: TransactionStatus
+
     channel: TransactionChannel
     merchant_category: str = Field(min_length=1)
     country_code: str = Field(default="IN", min_length=2, max_length=2)

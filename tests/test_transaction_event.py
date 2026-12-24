@@ -4,10 +4,14 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from shared.contracts import TransactionChannel, TransactionEvent
-
+from shared.contracts import (
+    TransactionChannel,
+    TransactionEvent,
+    TransactionStatus,
+)
 
 def valid_event(**overrides) -> dict:
+
     event = {
         "transaction_id": "txn-001",
         "customer_id": "cust-001",
@@ -19,6 +23,7 @@ def valid_event(**overrides) -> dict:
         "merchant_category": "GROCERY",
         "country_code": "IN",
         "device_id": "device-001",
+        "transaction_status": TransactionStatus.SUCCESS,
     }
     event.update(overrides)
     return event
